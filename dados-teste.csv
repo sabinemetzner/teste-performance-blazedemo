@@ -1,0 +1,21 @@
+fromPort,toPort,flight,price,airline,inputName,address,city,state,zipCode,cardType,creditCardNumber,creditCardMonth,creditCardYear,nameOnCard
+Paris,London,43,472.56,Virgin America,Ana Souza,Rua das Flores 100,Sao Paulo,SP,01000-000,visa,4111111111111111,05,2028,Ana Souza
+Philadelphia,Buenos Aires,234,432.98,United Airlines,Bruno Lima,Av Paulista 200,Sao Paulo,SP,01310-000,amex,340000000000009,07,2027,Bruno Lima
+Boston,Rome,9696,200.98,Aer Lingus,Carla Mendes,Rua Augusta 300,Sao Paulo,SP,01305-000,visa,4012888888881881,02,2029,Carla Mendes
+Portland,Berlin,12,765.32,Virgin America,Diego Alves,Rua Oscar Freire 400,Sao Paulo,SP,01426-000,dinersclub,30569309025904,09,2026,Diego Alves
+San Diego,New York,4346,233.98,Lufthansa,Elisa Castro,Av Faria Lima 500,Sao Paulo,SP,04538-000,visa,4222222222222,11,2028,Elisa Castro
+Mexico City,Dublin,43,472.56,Virgin America,Fabio Nogueira,Rua Haddock Lobo 600,Sao Paulo,SP,01414-000,amex,378282246310005,03,2027,Fabio Nogueira
+Sao Paolo,Cairo,234,432.98,United Airlines,Gabriela Rocha,Rua Consolacao 700,Sao Paulo,SP,01301-000,visa,4111111111111111,06,2029,Gabriela Rocha
+Paris,Rome,9696,200.98,Aer Lingus,Hugo Teixeira,Av Rebouças 800,Sao Paulo,SP,05402-000,visa,4012888888881881,08,2026,Hugo Teixeira
+Philadelphia,Berlin,12,765.32,Virgin America,Isabela Pinto,Rua Bela Cintra 900,Sao Paulo,SP,01415-000,amex,340000000000009,04,2028,Isabela Pinto
+Boston,New York,4346,233.98,Lufthansa,Joao Barbosa,Rua Pamplona 1000,Sao Paulo,SP,01405-000,visa,4222222222222,01,2027,Joao Barbosa
+Portland,Dublin,43,472.56,Virgin America,Karina Dias,Rua Estados Unidos 1100,Sao Paulo,SP,01427-000,dinersclub,30569309025904,10,2029,Karina Dias
+San Diego,Cairo,234,432.98,United Airlines,Lucas Martins,Av Brigadeiro 1200,Sao Paulo,SP,01452-000,visa,4111111111111111,12,2026,Lucas Martins
+Mexico City,London,9696,200.98,Aer Lingus,Mariana Freitas,Rua Barao de Capanema 1300,Sao Paulo,SP,01411-000,amex,378282246310005,05,2028,Mariana Freitas
+Sao Paolo,Buenos Aires,12,765.32,Virgin America,Nicolas Ramos,Rua Luis Coelho 1400,Sao Paulo,SP,01309-000,visa,4012888888881881,07,2027,Nicolas Ramos
+Paris,Berlin,4346,233.98,Lufthansa,Otavio Correia,Rua Padre Joao Manuel 1500,Sao Paulo,SP,01411-000,visa,4222222222222,09,2029,Otavio Correia
+Philadelphia,New York,43,472.56,Virgin America,Patricia Gomes,Rua Sergipe 1600,Sao Paulo,SP,01243-000,amex,340000000000009,02,2026,Patricia Gomes
+Boston,Dublin,234,432.98,United Airlines,Rafael Costa,Rua Pernambuco 1700,Sao Paulo,SP,01241-000,dinersclub,30569309025904,11,2028,Rafael Costa
+Portland,Cairo,9696,200.98,Aer Lingus,Sofia Azevedo,Rua Itaboraí 1800,Sao Paulo,SP,01245-000,visa,4111111111111111,03,2027,Sofia Azevedo
+San Diego,London,12,765.32,Virgin America,Thiago Vieira,Rua Pamplona 1900,Sao Paulo,SP,01405-000,visa,4012888888881881,06,2029,Thiago Vieira
+Mexico City,Rome,4346,233.98,Lufthansa,Vitoria Cardoso,Av Angelica 2000,Sao Paulo,SP,01228-000,amex,378282246310005,08,2026,Vitoria Cardoso

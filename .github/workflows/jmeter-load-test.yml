@@ -1,0 +1,120 @@
+name: Teste de Carga JMeter - BlazeDemo
+
+on:
+  push:
+    paths:
+      - 'blazedemo-load-test.jmx'
+      - 'dados-teste.csv'
+      - '.github/workflows/jmeter-load-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Baixar e instalar o Apache JMeter
+        env:
+          JMETER_VERSION: 5.6.3
+        run: |
+          curl -sL "https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz" -o jmeter.tgz
+          tar -xzf jmeter.tgz
+          echo "JMETER_HOME=$PWD/apache-jmeter-${JMETER_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Instalar plugin Ultimate Thread Group (jpgc-casutg)
+        run: |
+          curl -sL "https://repo1.maven.org/maven2/kg/apc/jmeter-plugins-manager/1.10/jmeter-plugins-manager-1.10.jar" -o "$JMETER_HOME/lib/ext/jmeter-plugins-manager.jar"
+          curl -sL "https://repo1.maven.org/maven2/kg/apc/cmdrunner/2.3/cmdrunner-2.3.jar" -o "$JMETER_HOME/lib/cmdrunner-2.3.jar"
+          java -cp "$JMETER_HOME/lib/ext/jmeter-plugins-manager.jar" org.jmeterplugins.repository.PluginManagerCMDInstaller
+          "$JMETER_HOME/bin/PluginsManagerCMD.sh" install jpgc-casutg
+
+      - name: Rodar o teste de carga (50 usuarios, ramp-up 180s, hold 300s, ramp-down 120s)
+        run: |
+          mkdir -p resultados
+          rm -rf resultados/report
+          "$JMETER_HOME/bin/jmeter" -n \
+            -t blazedemo-load-test.jmx \
+            -Jthreads_schedule="spawn(50,0s,180s,300s,120s)" \
+            -l resultados/results.jtl \
+            -j resultados/jmeter.log \
+            -e -o resultados/report
+
+      - name: Gerar resumo em markdown
+        if: always()
+        run: |
+          python3 - << 'PYEOF'
+          import json, pathlib
+
+          path = pathlib.Path("resultados/report/statistics.json")
+          out = pathlib.Path("resultados/resumo.md")
+          if not path.exists():
+              out.write_text("# Resumo do teste\n\nO arquivo statistics.json nao foi gerado (o teste pode ter falhado antes de terminar). Veja resultados/jmeter.log.\n")
+          else:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              lines = [
+                  "# Resumo do Teste de Carga - BlazeDemo",
+                  "",
+                  "Parametros: 50 usuarios virtuais | ramp-up 3min | hold 5min | ramp-down 2min",
+                  "",
+                  "| Requisicao | Amostras | Erros % | Media (ms) | Min (ms) | Max (ms) | p90 (ms) | Throughput (req/s) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|",
+              ]
+              for label, s in data.items():
+                  if label == "Total":
+                      continue
+                  lines.append(
+                      "| {} | {} | {:.2f} | {:.0f} | {:.0f} | {:.0f} | {:.0f} | {:.2f} |".format(
+                          label,
+                          s.get("sampleCount", 0),
+                          s.get("errorPct", 0.0),
+                          s.get("meanResTime", 0.0),
+                          s.get("minResTime", 0.0),
+                          s.get("maxResTime", 0.0),
+                          s.get("pct1ResTime", 0.0),
+                          s.get("throughput", 0.0),
+                      )
+                  )
+              total = data.get("Total")
+              if total:
+                  lines.append(
+                      "| **Total** | {} | {:.2f} | {:.0f} | {:.0f} | {:.0f} | {:.0f} | {:.2f} |".format(
+                          total.get("sampleCount", 0),
+                          total.get("errorPct", 0.0),
+                          total.get("meanResTime", 0.0),
+                          total.get("minResTime", 0.0),
+                          total.get("maxResTime", 0.0),
+                          total.get("pct1ResTime", 0.0),
+                          total.get("throughput", 0.0),
+                      )
+                  )
+              out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PYEOF
+
+      - name: Enviar artefatos (relatorio HTML, jtl, log)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-jmeter
+          path: resultados/
+          retention-days: 30
+
+      - name: Commitar resumo dos resultados no repositorio
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultados/resumo.md resultados/results.jtl
+          git diff --cached --quiet || git commit -m "chore: atualiza resultados do teste de carga JMeter"
+          git push || echo "Nada para enviar"
